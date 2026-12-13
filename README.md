@@ -8,4 +8,3 @@
 
 ## 版本回復說明（Git Revert）
 我在這次作業中使用 `git revert` 回復某個測試用的 commit，原因是該次提交僅為測試用途加入多餘內容，使用 revert 可以在不改寫既有歷史紀錄的前提下安全還原檔案狀態。
-est revert note
