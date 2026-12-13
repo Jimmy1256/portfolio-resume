@@ -1,1 +1,199 @@
-﻿<h1>個人簡歷籌備中</h1>
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>劉季穎｜個人簡歷</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      background-color: #f8fafc;
+    }
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    header h1 { font-size: 1.25rem; color: #0f172a; }
+    nav a {
+      margin-left: 1.25rem; text-decoration: none;
+      color: #475569; font-weight: 500; transition: color 0.2s;
+    }
+    nav a:hover { color: #2563eb; }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem; }
+    section { margin-bottom: 3.5rem; scroll-margin-top: 80px; }
+    h2 {
+      font-size: 1.5rem; margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem; border-bottom: 2px solid #2563eb;
+      display: inline-block;
+    }
+    /* 個人資訊 */
+    .profile {
+      display: flex; align-items: center; gap: 2rem;
+      background: #ffffff; padding: 2rem; border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .profile img {
+      width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
+      border: 3px solid #2563eb; flex-shrink: 0;
+    }
+    .contact-links { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .contact-links a {
+      text-decoration: none; background: #eff6ff; color: #1d4ed8;
+      padding: 0.35rem 0.8rem; border-radius: 6px; font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .contact-links a:hover { background: #dbeafe; }
+
+    /* 技能區（預設標籤雲版） */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    }
+    .skill-tag {
+      background: #ffffff; padding: 1rem 1.25rem; border-radius: 10px;
+      border: 1px solid #e2e8f0; text-align: center; font-weight: 600;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .skill-tag:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.12);
+    }
+
+    /* 經歷時間軸 */
+    .timeline { border-left: 3px solid #2563eb; padding-left: 1.5rem; margin-left: 0.5rem; }
+    .timeline-item { position: relative; margin-bottom: 1.75rem; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -1.95rem; top: 0.35rem;
+      width: 12px; height: 12px; border-radius: 50%; background: #2563eb;
+    }
+    .timeline-date { font-size: 0.85rem; color: #2563eb; font-weight: 700; }
+    .timeline-title { font-size: 1.1rem; font-weight: 700; margin: 0.2rem 0; }
+
+    /* 專案作品集 */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    }
+    .card {
+      background: #ffffff; border-radius: 12px; padding: 1.5rem;
+      border: 1px solid #e2e8f0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; color: #0f172a; }
+    .card .role {
+      display: inline-block; font-size: 0.8rem; background: #f1f5f9;
+      color: #475569; padding: 0.2rem 0.6rem; border-radius: 4px; margin-bottom: 0.75rem;
+    }
+    footer { text-align: center; padding: 2rem; color: #64748b; font-size: 0.9rem; }
+
+    /* 手機版響應式 < 600px */
+    @media (max-width: 600px) {
+      header { flex-direction: column; gap: 0.5rem; padding: 0.75rem 1rem; }
+      nav a { margin: 0 0.5rem; font-size: 0.9rem; }
+      .profile { flex-direction: column; text-align: center; }
+      .contact-links { justify-content: center; }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>劉季穎 Portfolio</h1>
+    <nav>
+      <a href="#about">關於我</a>
+      <a href="#skills">技能</a>
+      <a href="#timeline">經歷</a>
+      <a href="#projects">作品集</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 個人資訊區塊 -->
+    <section id="about">
+      <div class="profile">
+        <img src="https://placehold.co/150x150/2563eb/ffffff?text=Jimmy" alt="劉季穎頭像">
+        <div>
+          <h2>劉季穎</h2>
+          <p>輔仁大學 醫學資訊與創新應用學士學位學程大一學生。熱愛資訊安全實作、程式開發與街舞文化。</p>
+          <div class="contact-links">
+            <a href="mailto:jimmy961008@gmail.com">Email: jimmy961008@gmail.com</a>
+            <a href="https://github.com/Jimmy1256" target="_blank">GitHub: Jimmy1256</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技能展示區 -->
+    <section id="skills">
+      <h2>技能專長</h2>
+      <div class="skills-grid">
+        <div class="skill-tag">Java 物件導向程式設計</div>
+        <div class="skill-tag">Linux CLI 與系統操作</div>
+        <div class="skill-tag">HTML / CSS 響應式網頁設計</div>
+        <div class="skill-tag">Git / GitHub 版本控制</div>
+        <div class="skill-tag">良好溝通與傾聽能力</div>
+        <div class="skill-tag">街舞編排與團隊教學溝通</div>
+      </div>
+    </section>
+
+    <!-- 工作／經歷時間軸（國中、高中、大一） -->
+    <section id="timeline">
+      <h2>經歷時間軸</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2020 - 2023｜國中時期</div>
+          <div class="timeline-title">街舞訓練強化</div>
+          <p>開始培養舞台表現力、參與大型街舞競賽。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2023 - 2026｜高中時期（嘉義高中）</div>
+          <div class="timeline-title">舞研社主編舞、聯合迎新教學與全國賽冠軍</div>
+          <p>擔任大型校園活動主編舞與近百人聯合迎新講師；同時完成「人體疾病探究與十大死因觀察」自主學習專題，並獲 High School High 街舞甲子園個人賽全國冠軍。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2026 - 至今｜大一時期（輔仁大學醫資學程）</div>
+          <div class="timeline-title">資訊安全與程式設計實作</div>
+          <p>修習 Java、Linux 與應用數學，並投入大型語言模型結合網站弱點檢測之資安專題實作。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 專案作品集展示（3 件以上卡片） -->
+    <section id="projects">
+      <h2>專案作品集</h2>
+      <div class="projects-grid">
+        <div class="card">
+          <h3>LLM 與 OWASP ZAP 網站弱點檢測協作實作</h3>
+          <span class="role">角色分工：獨立開發與測試驗證</span>
+          <p>結合 OWASP ZAP 掃描工具與大語言模型分析 OWASP Juice Shop 常見網頁弱點，整理風險成因與修補建議。</p>
+        </div>
+        <div class="card">
+          <h3>人體疾病探究與十大死因觀察專題</h3>
+          <span class="role">角色分工：資料蒐集與專題撰寫</span>
+          <p>高中自主學習研究專案，統整台灣歷年十大死因數據趨勢，探討生活型態與疾病預防之關聯。</p>
+        </div>
+        <div class="card">
+          <h3>Java 物件導向基礎練習集</h3>
+          <span class="role">角色分工：程式實作與除錯</span>
+          <p>大一課堂實作系列，涵蓋資料型別運算、流程控制、陣列與類別設計，建立完整程式邏輯。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 劉季穎. Built with HTML, CSS & GitHub Pages.</p>
+  </footer>
+
+</body>
+</html>
